@@ -318,9 +318,12 @@ PRODUCT_PROPERTY_OVERRIDES += \
     ro.surface_flinger.clear_slots_with_set_layer_buffer=true
 
 # Memory Optimizations
+PRODUCT_PACKAGES += \
+    RemovePackages
+
 PRODUCT_PROPERTY_OVERRIDES += \
     ro.lmk.use_psi=false \
-    ro.lmk.low=950 
+    ro.lmk.low=950
 
 # Watchdog
 PRODUCT_PROPERTY_OVERRIDES += \
