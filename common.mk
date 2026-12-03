@@ -201,6 +201,7 @@ PRODUCT_PACKAGES += \
     hwcomposer.exynos4 \
     libhwconverter \
     libs5pjpeg \
+    libfimc \
     libfimg \
     libsecion \
     libUMP \
