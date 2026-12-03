@@ -175,10 +175,7 @@ $(call soong_config_set,samsung_libril,disable_rild_oem_hook,$(if $(strip $(DISA
 
 # Camera
 BOARD_CAMERA_HAVE_ISO := true
-# HAL1 is loaded privately by camera.smdk4210 HAL3 wrapper.
-
-# Device tree provides camera.smdk4210 itself.
-# Prevent hardware/samsung/exynos4/hal/libcamera from building camera.exynos4.
+BOARD_USES_PROPRIETARY_LIBCAMERA := true
 TARGET_PROVIDES_CAMERA_HAL := true
 
 # WiFi

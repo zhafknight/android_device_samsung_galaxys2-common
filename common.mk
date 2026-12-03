@@ -223,14 +223,11 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     android.hardware.vibrator-service.samsung
 
-# Camera: HIDL provider -> single native HAL3 module -> Exynos V4L2/FIMC
+# Camera
 PRODUCT_PACKAGES += \
-    android.hardware.camera.provider@2.4-impl \
-    android.hardware.camera.provider@2.4-service-lazy \
-    camera.smdk4210
+    android.hardware.camera.provider-service_32.samsung \
+    camera.exynos4
 
-PRODUCT_VENDOR_PROPERTIES += \
-    ro.camera.enableLazyHal=true
 
 PRODUCT_PROPERTY_OVERRIDES += \
     media.settings.xml=/vendor/etc/media_profiles.xml \

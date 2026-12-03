@@ -1,46 +1,93 @@
-cc_library_shared {
-    name: "camera.smdk4210",
+cc_defaults {
+    name: "exynos4210_camera_defaults",
+    defaults: ["samsung_camera3_defaults"],
     vendor: true,
-    relative_install_path: "hw",
     compile_multilib: "32",
-
-    srcs: [
-        "Camera3.cpp",
-        "SecFimcBackend.cpp",
-        "Metadata.cpp",
-        "exynos_camera.c",
-        "exynos_exif.c",
-        "exynos_param.c",
-        "exynos_v4l2.c",
-        ":smdk4210_s5p_jpeg_backend_sources",
+    cpp_std: "gnu++20",
+    cflags: [
+        "-Wall",
+        "-Wextra",
+        "-Werror=return-type",
+        "-Wno-unused-parameter",
     ],
+    local_include_dirs: ["include"],
+    include_dirs: [
+        "hardware/samsung/exynos4/hal/include",
+        "system/media/camera/include",
+    ],
+    header_libs: ["libhardware_headers.camera3_samsung"],
+}
 
+cc_library_static {
+    name: "libcamera_exynos4210_pipeline",
+    defaults: ["exynos4210_camera_defaults"],
+    srcs: [
+        ":smdk4x12_fimc_sources",
+        "pipeline/ExynosPipeline.cpp",
+        "pipeline/StreamProcessor.cpp",
+        "pipeline/V4L2Node.cpp",
+    ],
     shared_libs: [
+        "libcutils",
+        "libhardware",
+        "liblog",
+        "libsync",
+        "libui",
+        "libutils",
+    ],
+}
+
+cc_library_static {
+    name: "libcamera_exynos4210_sensors",
+    defaults: ["exynos4210_camera_defaults"],
+    srcs: [
+        "sensors/SensorController.cpp",
+        "sensors/SensorProfiles.cpp",
+    ],
+    shared_libs: [
+        "libbase",
+        "libcamera_metadata",
+        "liblog",
+    ],
+}
+
+cc_library_static {
+    name: "libcamera_exynos4210_jpeg",
+    defaults: ["exynos4210_camera_defaults"],
+    srcs: [
+        "jpeg/JpegEncoder.cpp",
+    ],
+    shared_libs: [
+        "libcutils",
+        "liblog",
+    ],
+}
+
+cc_library_shared {
+    name: "camera.exynos4",
+    stem: "camera.exynos4",
+    defaults: ["exynos4210_camera_defaults"],
+    relative_install_path: "hw",
+    srcs: [
+        "CameraMetadata.cpp",
+        "CameraDevice.cpp",
+        "CameraHal.cpp",
+        "Metadata.cpp",
+        "ThreeA.cpp",
+    ],
+    static_libs: [
+        "libcamera_exynos4210_pipeline",
+        "libcamera_exynos4210_sensors",
+        "libcamera_exynos4210_jpeg",
+    ],
+    shared_libs: [
+        "libbase",
         "libcamera_metadata",
         "libcutils",
         "libhardware",
         "liblog",
         "libsync",
+        "libui",
         "libutils",
     ],
-
-    header_libs: [
-        "libhardware_headers",
-    ],
-
-    include_dirs: [
-        "hardware/samsung/exynos4/hal/include",
-        "hardware/samsung/exynos4/hal/libs5pjpeg",
-    ],
-
-    cflags: [
-        "-Wall",
-        "-Wextra",
-        "-Wno-unused-parameter",
-        "-Wno-missing-field-initializers",
-        "-fvisibility=hidden",
-        "-DEXYNOS_CAMERA_EMBEDDED_BACKEND",
-    ],
-
-    cpp_std: "gnu++17",
 }

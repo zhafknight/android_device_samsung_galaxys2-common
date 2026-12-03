@@ -439,6 +439,12 @@ on property:sys.boot_completed=1
     write /proc/sys/vm/clean_min_kbytes 102400
     write /proc/sys/vm/swappiness 100
 
+    # Smooth eMMC writeback so sustained 720p/1080p video recording does not
+    # accumulate multi-megabyte dirty bursts that stall MediaMuxer writes.
+    write /proc/sys/vm/dirty_background_bytes 2097152
+    write /proc/sys/vm/dirty_bytes 16777216
+    write /proc/sys/vm/dirty_writeback_centisecs 100
+
 # For RIL
 service cpboot-daemon /vendor/bin/cbd -d -p 8
     class main
