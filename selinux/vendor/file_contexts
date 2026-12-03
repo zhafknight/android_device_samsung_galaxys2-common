@@ -121,6 +121,7 @@
 
 /sys/devices/virtual/sec/sec_key(/.*)?                           u:object_r:sysfs_sec_key:s0
 /sys/devices/virtual/sec/sec_touchkey(/.*)?                      u:object_r:sysfs_sec_touchkey:s0
+/sys/devices/virtual/sec/sec_epen(/.*)?                          u:object_r:sysfs_sec_touchkey:s0
 
 # Wakeup sources
 /sys/kernel/debug/wakeup_sources				u:object_r:debugfs_wakeup_sources:s0

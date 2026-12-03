@@ -160,5 +160,6 @@
        <name>vendor.lineage.touch</name>
        <version>1</version>
        <fqname>IKeyDisabler/default</fqname>
+       <fqname>ITouchscreenGesture/default</fqname>
     </hal>
 </manifest>
