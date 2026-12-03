@@ -193,21 +193,27 @@ PRODUCT_PACKAGES += \
 
 # HAL
 PRODUCT_PACKAGES += \
-    android.hardware.graphics.allocator@2.0-impl-exynos4 \
-    android.hardware.graphics.mapper@2.0-impl-exynos4 \
-    android.hardware.graphics.composer@2.1-impl \
+    android.hardware.graphics.allocator-service.exynos4 \
+    mapper.exynos4 \
+    android.hardware.graphics.composer3-service.exynos4 \
     android.hardware.keymaster@3.0-impl \
     gralloc.exynos4 \
-    hwcomposer.exynos4 \
     libhwconverter \
     libs5pjpeg \
     libfimc \
     libfimg \
     libsecion \
     libUMP \
-    libhwc2on1adapter \
     libC
 
+
+# Display
+PRODUCT_PROPERTY_OVERRIDES += \
+   debug.hwc.use_new_composition_decision=1 \
+   ro.vendor.exynos4.refresh_rate_millihz=60000 \
+   ro.vendor.exynos4.fimd_acquire_fence=1 \
+   ro.vendor.exynos4.gralloc.contig_overlay=0
+   
 # Bluetooth
 PRODUCT_PACKAGES += \
     audio.bluetooth.default \
@@ -308,6 +314,7 @@ PRODUCT_PROPERTY_OVERRIDES += \
     ro.surface_flinger.use_vr_flinger=false \
     ro.surface_flinger.start_graphics_allocator_service=true \
     ro.surface_flinger.primary_display_orientation=ORIENTATION_0 \
+    ro.surface_flinger.enable_frame_rate_override=false \
     ro.surface_flinger.clear_slots_with_set_layer_buffer=true
 
 # Memory Optimizations

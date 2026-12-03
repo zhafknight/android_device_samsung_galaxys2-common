@@ -1,0 +1,2 @@
+# "mapper/exynos4" represents "mapper.exynos4.so" (IMapper5)
+mapper/exynos4      u:object_r:hal_graphics_mapper_service:s0
