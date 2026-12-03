@@ -136,11 +136,21 @@
     <string name="config_dozeComponent">com.android.systemui/com.android.systemui.doze.DozeService</string>
     <bool name="config_dozeAfterScreenOff">true</bool>
 
-    <!-- Keep chosen default camera app pinned in memory for faster launching -->
+    <!-- Disable PinnerService file pinning to avoid locking ~68 MB of RAM -->
     <bool name="config_pinnerCameraApp">false</bool>
-
-    <!-- Keep home app pinned in memory for faster launching -->
     <bool name="config_pinnerHomeApp">false</bool>
+    <integer name="config_pinnerHomePinBytes">0</integer>
+    <integer name="config_pinnerCameraPinBytes">0</integer>
+    <integer name="config_pinnerAssistantPinBytes">0</integer>
+    <integer name="config_pinnerWebviewPinBytes">0</integer>
+    <integer name="config_pinnerMaxPinnedMemoryPercentage">0</integer>
+
+    <!-- Cap cached background processes to avoid zRAM/LMKD thrashing -->
+    <integer name="config_customizedMaxCachedProcesses">12</integer>
+
+    <!-- Disable multi-window / split-screen / freeform windowing -->
+    <bool name="config_supportsMultiWindow">false</bool>
+    <bool name="config_supportsSplitScreenMultiWindow">false</bool>
 
     <!-- Whether UI for multi user should be shown -->
     <bool name="config_enableMultiUserUI">true</bool>
