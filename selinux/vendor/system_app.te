@@ -13,3 +13,6 @@ allow system_app vold:binder call;
 allow system_app vendor_default_prop:file { getattr open };
 
 allow system_app hal_light_default:binder call;
+
+# FM Radio (com.android.fmradio runs as system) drives the Si4709 tuner
+allow system_app fmradio_device:chr_file rw_file_perms;

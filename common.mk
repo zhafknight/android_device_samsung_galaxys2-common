@@ -187,6 +187,10 @@ PRODUCT_PACKAGES += \
     audio.usb.default \
     libaudiohw_legacy
 
+# FM radio
+PRODUCT_PACKAGES += \
+    FMRadio
+
 # HAL
 PRODUCT_PACKAGES += \
     android.hardware.graphics.allocator@2.0-impl-exynos4 \
