@@ -499,6 +499,9 @@
     <bool name="config_fillMainBuiltInDisplayCutout">false</bool>
     <bool name="config_maskMainBuiltInDisplayCutout">false</bool>
 
+     <!-- The max scale for the wallpaper when it's zoomed in -->
+    <item name="config_wallpaperMaxScale" format="float" type="dimen">1</item>
+
     <!-- The default value for transition animation scale found in developer settings.
          1.0 corresponds to 1x animator scale, 0 means that there will be no transition
          animations. Note that this is only a default and will be overridden by a
