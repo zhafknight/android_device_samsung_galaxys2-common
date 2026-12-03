@@ -7,12 +7,18 @@
 android_app {
     name: "RemovePackages",
     overrides: [
+        "BluetoothMidiService",
+        "DeviceAsWebcam",
         "DeviceDiagnostics",
         "DynamicSystemInstallationService",
+        "Gallery2",
         "ImsServiceEntitlement",
         "LiveWallpapersPicker",
+        "ManagedProvisioning",
         "ONS",
         "SecureElement",
+        "Seedvault",
+        "Updater",
     ],
     sdk_version: "current",
     certificate: "platform",
