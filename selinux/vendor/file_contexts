@@ -165,3 +165,4 @@
 
 # Bluetooth
 /(vendor|system/vendor)/bin/hw/android\.hardware\.audio\.service\.samsung\.legacy u:object_r:hal_audio_default_exec:s0
+/(vendor|system/vendor)/bin/hw/android\.hardware\.camera\.provider-service_32\.samsung u:object_r:hal_camera_default_exec:s0
